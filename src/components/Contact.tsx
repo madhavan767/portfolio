@@ -57,27 +57,31 @@ export function Contact() {
     setSubmission({ kind: "submitting" });
 
     try {
+      const formData = new FormData(e.currentTarget);
+      formData.set("access_key", CONTACT_CONTENT.web3forms.accessKey);
+      formData.set("from_name", "Venkat Nalla Portfolio");
+      formData.set("name", form.name.trim());
+      formData.set("email", form.email.trim());
+      formData.set("subject", form.subject.trim());
+      formData.set("message", form.message.trim());
+
       const response = await fetch(CONTACT_CONTENT.web3forms.endpoint, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          access_key: CONTACT_CONTENT.web3forms.accessKey,
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim(),
-          message: form.message.trim(),
-          from_name: "Venkat Nalla Portfolio",
-          replyto: form.email.trim(),
-        }),
+        body: formData,
       });
 
-      const data = (await response.json()) as {
-        success?: boolean;
-        message?: string;
-      };
+      const contentType = response.headers.get("content-type") ?? "";
+      let data: { success?: boolean; message?: string } = {};
+
+      if (contentType.includes("application/json")) {
+        data = (await response.json()) as {
+          success?: boolean;
+          message?: string;
+        };
+      }
 
       if (response.ok && data.success) {
         setSubmission({
@@ -93,16 +97,22 @@ export function Contact() {
         kind: "error",
         message:
           data.message ??
-          "Could not send your message right now. Please try again or email venkatnalla@wwi.org.in directly.",
+          `Unable to deliver via Web3Forms (HTTP ${response.status}). Please email venkatnalla@wwi.org.in directly.`,
       });
     } catch {
       setSubmission({
         kind: "error",
         message:
-          "Network error while sending your message. Please try again or email venkatnalla@wwi.org.in directly.",
+          "Network or browser privacy blocker prevented reaching Web3Forms. Please email venkatnalla@wwi.org.in directly.",
       });
     }
   };
+
+  const mailtoFallbackHref = `mailto:venkatnalla@wwi.org.in?subject=${encodeURIComponent(
+    form.subject.trim() || "Portfolio Inquiry"
+  )}&body=${encodeURIComponent(
+    `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
+  )}`;
 
   return (
     <section id="contact" className="bg-white py-24 md:py-32">
@@ -169,6 +179,25 @@ export function Contact() {
                 noValidate
                 className="border border-[#E8E8E8] bg-[#F5F5F5]/40 p-7 sm:p-10"
               >
+                {/* Web3Forms metadata & honeypot fields */}
+                <input
+                  type="hidden"
+                  name="access_key"
+                  value={CONTACT_CONTENT.web3forms.accessKey}
+                />
+                <input
+                  type="hidden"
+                  name="from_name"
+                  value="Venkat Nalla Portfolio"
+                />
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label
@@ -299,9 +328,16 @@ export function Contact() {
                 {submission.kind === "error" ? (
                   <div
                     role="alert"
-                    className="mt-6 border border-[#B91C1C]/40 bg-white p-4 text-xs text-[#B91C1C]"
+                    className="mt-6 border border-[#B91C1C]/40 bg-white p-4 text-xs leading-[1.6] text-[#B91C1C]"
                   >
-                    {submission.message}
+                    <p>{submission.message}</p>
+                    <a
+                      href={mailtoFallbackHref}
+                      className="mt-2 inline-flex items-center gap-1 font-medium text-[#111111] underline underline-offset-4"
+                    >
+                      <span>Open in email client</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
                   </div>
                 ) : null}
 
