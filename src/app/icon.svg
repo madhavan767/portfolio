@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Solid white background so the black geometric emblem stays sharp on dark & light browser tabs -->
+  <rect width="512" height="512" rx="64" fill="#FFFFFF" />
+
+  <!-- Outer solid black equilateral triangle -->
+  <polygon points="256,62 32,450 480,450" fill="#111111" />
+
+  <!-- Inner upright white triangle creating uniform geometric strokes -->
+  <polygon points="256,134 94,414 418,414" fill="#FFFFFF" />
+
+  <!-- Inverted white triangle slicing clean symmetrical gaps through all 3 sides -->
+  <polygon points="128,236 384,236 256,464" fill="#FFFFFF" />
+
+  <!-- Centered bold geometric 'V' with balanced breathing room -->
+  <path
+    d="M206 270 H232 L256 342 L280 270 H306 L267 372 H245 L206 270 Z"
+    fill="#111111"
+  />
+</svg>
