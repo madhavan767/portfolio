@@ -52,20 +52,16 @@ export interface SocialLinkItem {
 }
 
 export const SITE_CONFIG = {
-  // Set NEXT_PUBLIC_SITE_URL in production (e.g. https://venkatnalla.in)
   canonicalUrlPlaceholder:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "https://venkatnalla.example.com"),
-  title: "Venkat Nalla | Founder & CEO | Work Wizards Innovations Pvt. Ltd.",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.venkatnalla.in",
+  title: "VENKAT NALLA | Founder & CEO | Work Wizards Innovations PVT LTD",
   description:
-    "Official executive portfolio of Venkat Nalla, Founder & CEO and Director of Work Wizards Innovations Pvt. Ltd. Building technology ventures across EdTech, Artificial Intelligence, DeepTech, AI Data Protection, Supply Chain Intelligence, and IoT.",
+    "Venkat Nalla (Nalla Venkat) — Founder & CEO and Director of Work Wizards Innovations Pvt. Ltd. (WWI). Building technology ventures across EdTech, AI, DeepTech, Supply Chain Intelligence, and IoT.",
   ogImage: {
     url: "/images/og-portrait.jpg",
     width: 1200,
     height: 630,
-    alt: "Venkat Nalla — Founder & CEO & Director, Work Wizards Innovations Pvt. Ltd.",
+    alt: "VENKAT NALLA | Founder & CEO | Work Wizards Innovations PVT LTD",
   },
   monogram: "VN.",
 };
